@@ -1,15 +1,3 @@
-"""Download the weather data, clean it and save the results.
-
-Run this once from the project folder:
-
-    python prepare_data.py
-
-It does four things for every city:
-1. load the raw data (download it only if it is not on the disk yet)
-2. check that the values make sense
-3. clean the data and add year, month and season
-4. save the result in data/processed/
-"""
 
 from pathlib import Path
 
@@ -36,16 +24,15 @@ def main():
         print(f"{city}: {len(raw)} days, from {raw['date'].min().date()} "
               f"to {raw['date'].max().date()}")
 
-        # step 2: sanity checks
+        
         print("  wrong rows:", check_data(raw))
         print("  missing values:", int(raw.isna().sum().sum()))
 
-        # step 3 and 4: clean and save
+        
         df = prepare_city(raw, city)
         df.to_csv(PROCESSED_DIR / f"{city.lower()}_processed.csv", index=False)
         data_by_city[city] = df
 
-    # save a small table that compares the old and the recent period
     summary = temperature_change_table(data_by_city)
     summary.to_csv(OUTPUT_DIR / "temperature_change.csv", index=False)
 

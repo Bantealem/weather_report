@@ -1,8 +1,3 @@
-"""Streamlit app: how has the weather changed in Milan, Rome and Palermo?
-
-Run it with:  streamlit run app.py
-(first run prepare_data.py once, to create the processed data)
-"""
 
 from pathlib import Path
 

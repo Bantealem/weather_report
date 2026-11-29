@@ -12,7 +12,6 @@ MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
 
 
 def plot_temperature(yearly, city):
-    """Annual mean temperature of one city, with a 10-year moving average."""
     fig, ax = plt.subplots(figsize=(10, 5))
 
     ax.plot(yearly["year"], yearly["temp_mean"], marker="o", markersize=3,
@@ -29,10 +28,9 @@ def plot_temperature(yearly, city):
 
 
 def plot_anomalies(anomalies, baseline, city):
-    """Bars showing how much each year differs from the baseline period."""
+
     fig, ax = plt.subplots(figsize=(10, 5))
 
-    # red bars for warmer years, blue bars for colder years
     colors = ["red" if value > 0 else "blue" for value in anomalies["anomaly"]]
     ax.bar(anomalies["year"], anomalies["anomaly"], color=colors)
     ax.axhline(0, color="black", linewidth=0.8)
@@ -46,7 +44,7 @@ def plot_anomalies(anomalies, baseline, city):
 
 
 def plot_heatmap(df, city):
-    """Heatmap of the mean temperature for every month of every year."""
+    
     table = df.pivot_table(index="year", columns="month",
                            values="temperature_2m_mean")
 
@@ -63,7 +61,7 @@ def plot_heatmap(df, city):
 
 
 def plot_monthly_cycle(monthly_by_city, column, ylabel, title):
-    """Average value of each calendar month, one line per city."""
+
     fig, ax = plt.subplots(figsize=(10, 5))
 
     for city, table in monthly_by_city.items():
@@ -80,7 +78,6 @@ def plot_monthly_cycle(monthly_by_city, column, ylabel, title):
 
 
 def plot_seasons(data_by_city):
-    """Average temperature of each season, one group of bars per season."""
     table = pd.DataFrame({
         city: df.groupby("season")["temperature_2m_mean"].mean()
         for city, df in data_by_city.items()
@@ -100,7 +97,6 @@ def plot_seasons(data_by_city):
 
 
 def plot_annual_compare(yearly_by_city, column, ylabel, title):
-    """One value per year, one line per city."""
     fig, ax = plt.subplots(figsize=(10, 5))
 
     for city, table in yearly_by_city.items():
@@ -115,7 +111,7 @@ def plot_annual_compare(yearly_by_city, column, ylabel, title):
 
 
 def plot_extreme_days(counts, ylabel, title):
-    """Bars with the number of extreme days per year, plus a moving average."""
+    
     fig, ax = plt.subplots(figsize=(10, 5))
 
     ax.bar(counts["year"], counts["days"], label="Days per year")

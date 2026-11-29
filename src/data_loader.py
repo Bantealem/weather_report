@@ -1,4 +1,3 @@
-"""Download daily weather data from the Open-Meteo API and save it as CSV."""
 
 import time
 from pathlib import Path
@@ -17,16 +16,6 @@ VARIABLES = ("temperature_2m_max,temperature_2m_min,"
 
 
 def get_coordinates(city):
-    """Find the latitude and longitude of an Italian city.
-
-    Parameters:
-        city (str): name of the city, e.g. "Milan"
-
-    Returns:
-        tuple: (latitude, longitude)
-    """
-    # countryCode makes sure we get the Italian city,
-    # not another city with the same name
     params = {"name": city, "count": 10, "countryCode": "IT"}
 
     try:
@@ -50,20 +39,9 @@ def get_coordinates(city):
 
 
 def download_weather(lat, lon, start_year, end_year):
-    """Download daily weather data, ten years at a time.
-
-    Parameters:
-        lat (float): latitude of the city
-        lon (float): longitude of the city
-        start_year (int): first year to download
-        end_year (int): last year to download (included)
-
-    Returns:
-        DataFrame: one row per day
-    """
+    
     parts = []
-
-    # small requests (10 years each) are safer than one huge request
+    
     for year in range(start_year, end_year + 1, 10):
         last = min(year + 9, end_year)
         print(f"  downloading {year}-{last}...")
@@ -78,8 +56,7 @@ def download_weather(lat, lon, start_year, end_year):
             "models": MODEL,
         }
 
-        # The free API sometimes answers 429 (too many requests).
-        # In that case we wait one minute and try again, up to 5 times.
+       
         for attempt in range(5):
             try:
                 response = requests.get(ARCHIVE_URL, params=params, timeout=60)
@@ -106,22 +83,10 @@ def download_weather(lat, lon, start_year, end_year):
 
 
 def load_city(city, start_year=1940, end_year=2025):
-    """Load the daily weather of a city.
-
-    The data is downloaded only if we don't have it on the disk yet.
-
-    Parameters:
-        city (str): name of the city, e.g. "Milan"
-        start_year (int): first year of the period
-        end_year (int): last year of the period (included)
-
-    Returns:
-        DataFrame: daily weather with a "date" column
-    """
+  
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     path = RAW_DIR / f"{city.lower()}_{MODEL}_{start_year}_{end_year}.csv"
 
-    # already downloaded: read it from the disk, no API call needed
     if path.exists():
         print(f"Reading saved data for {city}")
         return pd.read_csv(path, parse_dates=["date"])
