@@ -94,8 +94,8 @@ Exact versions are listed in [`requirements.txt`](requirements.txt).
 1. Clone the repository and enter the folder:
 
    ```bash
-   git clone https://github.com/<your-user>/<your-repo>.git
-   cd <your-repo>
+    git clone https://github.com/Bantealem/weather_report.git
+    cd weather_report
    ```
 
 2. Create a virtual environment and install the dependencies (Python 3.12 or
